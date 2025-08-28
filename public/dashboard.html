@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admission Forms Dashboard - Kongunadu College</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100">
+    <div class="container mx-auto py-8">
+        <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+            <div class="bg-pink-600 text-white p-6">
+                <h1 class="text-2xl font-bold">Admission Forms Dashboard</h1>
+                <p class="text-pink-100">Kongunadu College of Engineering & Technology</p>
+            </div>
+            
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-xl font-semibold">Submitted Applications</h2>
+                    <div class="flex gap-4">
+                        <button onclick="refreshData()" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">
+                            Refresh
+                        </button>
+                        <a href="/index.html" class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">
+                            New Application
+                        </a>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full border-collapse border border-gray-300">
+                        <thead class="bg-gray-200">
+                            <tr>
+                                <th class="border border-gray-300 px-4 py-2">Admission No</th>
+                                <th class="border border-gray-300 px-4 py-2">Name</th>
+                                <th class="border border-gray-300 px-4 py-2">Father's Name</th>
+                                <th class="border border-gray-300 px-4 py-2">Branch Awarded</th>
+                                <th class="border border-gray-300 px-4 py-2">Contact</th>
+                                <th class="border border-gray-300 px-4 py-2">HSC %</th>
+                                <th class="border border-gray-300 px-4 py-2">Date</th>
+                                <th class="border border-gray-300 px-4 py-2">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admissionTable">
+                            <!-- Data will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div id="noData" class="text-center py-8 text-gray-500" style="display: none;">
+                    <p>No admission forms submitted yet.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal for viewing details -->
+        <div id="detailModal" class="fixed inset-0 bg-black bg-opacity-50 hidden flex items-center justify-center z-50">
+            <div class="bg-white rounded-lg max-w-4xl w-full mx-4 max-h-90vh overflow-y-auto">
+                <div class="p-6 border-b">
+                    <h3 class="text-xl font-bold">Application Details</h3>
+                    <button onclick="closeModal()" class="absolute top-4 right-4 text-gray-500 hover:text-gray-700">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+                <div id="modalContent" class="p-6">
+                    <!-- Details will be populated here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let admissions = [];
+
+        async function loadAdmissions() {
+            try {
+                const response = await fetch('/admission-forms');
+                admissions = await response.json();
+                renderTable();
+            } catch (error) {
+                console.error('Error loading admissions:', error);
+            }
+        }
+
+        function renderTable() {
+            const tbody = document.getElementById('admissionTable');
+            const noData = document.getElementById('noData');
+
+            if (admissions.length === 0) {
+                tbody.innerHTML = '';
+                noData.style.display = 'block';
+                return;
+            }
+
+            noData.style.display = 'none';
+            tbody.innerHTML = admissions.map(admission => {
+                const hscTotal = (admission.tamil_marks || 0) + (admission.english_marks || 0) + 
+                               (admission.physics_marks || 0) + (admission.chemistry_marks || 0) + 
+                               (admission.maths_marks || 0) + (admission.cs_bio_marks || 0);
+                const hscPercentage = hscTotal > 0 ? ((hscTotal / 600) * 100).toFixed(1) + '%' : 'N/A';
+
+                return `
+                    <tr class="hover:bg-gray-50">
+                        <td class="border border-gray-300 px-4 py-2">${admission.admission_no || 'N/A'}</td>
+                        <td class="border border-gray-300 px-4 py-2 font-medium">${admission.name}</td>
+                        <td class="border border-gray-300 px-4 py-2">${admission.father_name || 'N/A'}</td>
+                        <td class="border border-gray-300 px-4 py-2">${admission.branch_awarded || 'N/A'}</td>
+                        <td class="border border-gray-300 px-4 py-2">${admission.contact_m || admission.contact_f || 'N/A'}</td>
+                        <td class="border border-gray-300 px-4 py-2">${hscPercentage}</td>
+                        <td class="border border-gray-300 px-4 py-2">${new Date(admission.created_at).toLocaleDateString()}</td>
+                        <td class="border border-gray-300 px-4 py-2">
+                            <button onclick="viewDetails(${admission.id})" class="bg-blue-500 text-white px-3 py-1 rounded text-sm hover:bg-blue-600">
+                                View
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function viewDetails(id) {
+            const admission = admissions.find(a => a.id === id);
+            if (!admission) return;
+
+            const hscTotal = (admission.tamil_marks || 0) + (admission.english_marks || 0) + 
+                           (admission.physics_marks || 0) + (admission.chemistry_marks || 0) + 
+                           (admission.maths_marks || 0) + (admission.cs_bio_marks || 0);
+
+            const content = `
+                <div class="grid grid-cols-2 gap-6">
+                    <div>
+                        <h4 class="font-semibold text-lg mb-4 text-pink-600">Personal Information</h4>
+                        <div class="space-y-2 text-sm">
+                            <p><strong>Admission No:</strong> ${admission.admission_no || 'N/A'}</p>
+                            <p><strong>Name:</strong> ${admission.name}</p>
+                            <p><strong>Father's Name:</strong> ${admission.father_name || 'N/A'}</p>
+                            <p><strong>Father's Occupation:</strong> ${admission.father_occupation || 'N/A'}</p>
+                            <p><strong>Family Income:</strong> ₹${admission.family_income || 'N/A'}</p>
+                            <p><strong>Caste:</strong> ${admission.caste || 'N/A'}</p>
+                            <p><strong>Gender:</strong> ${admission.gender || 'N/A'}</p>
+                            <p><strong>Date of Birth:</strong> ${admission.dob ? new Date(admission.dob).toLocaleDateString() : 'N/A'}</p>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-semibold text-lg mb-4 text-pink-600">Contact Information</h4>
+                        <div class="space-y-2 text-sm">
+                            <p><strong>District:</strong> ${admission.district || 'N/A'}</p>
+                            <p><strong>State:</strong> ${admission.state || 'N/A'}</p>
+                            <p><strong>Pin Code:</strong> ${admission.pin_code || 'N/A'}</p>
+                            <p><strong>Father Contact:</strong> ${admission.contact_f || 'N/A'}</p>
+                            <p><strong>Mother Contact:</strong> ${admission.contact_m || 'N/A'}</p>
+                            <p><strong>Student Contact:</strong> ${admission.contact_st || 'N/A'}</p>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-semibold text-lg mb-4 text-pink-600">Educational Details</h4>
+                        <div class="space-y-2 text-sm">
+                            <p><strong>Last School:</strong> ${admission.last_school || 'N/A'}</p>
+                            <p><strong>Registration No:</strong> ${admission.reg_no || 'N/A'}</p>
+                            <p><strong>Qualification:</strong> ${admission.qualification || 'N/A'}</p>
+                            <p><strong>Medium of Study:</strong> ${admission.medium || 'N/A'}</p>
+                            <p><strong>Year of Passing:</strong> ${admission.year_passing || 'N/A'}</p>
+                            <p><strong>Branch Awarded:</strong> ${admission.branch_awarded || 'N/A'}</p>
+                            <p><strong>Admission Type:</strong> ${admission.admission_type || 'N/A'}</p>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-semibold text-lg mb-4 text-pink-600">Academic Marks</h4>
+                        <div class="space-y-2 text-sm">
+                            <p><strong>Tamil:</strong> ${admission.tamil_marks || 'N/A'}</p>
+                            <p><strong>English:</strong> ${admission.english_marks || 'N/A'}</p>
+                            <p><strong>Physics:</strong> ${admission.physics_marks || 'N/A'}</p>
+                            <p><strong>Chemistry:</strong> ${admission.chemistry_marks || 'N/A'}</p>
+                            <p><strong>Mathematics:</strong> ${admission.maths_marks || 'N/A'}</p>
+                            <p><strong>CS/Biology:</strong> ${admission.cs_bio_marks || 'N/A'}</p>
+                            <p><strong>HSC Total:</strong> ${hscTotal}/600</p>
+                            <p><strong>HSC Percentage:</strong> ${((hscTotal / 600) * 100).toFixed(2)}%</p>
+                            <p><strong>SSLC Marks:</strong> ${admission.sslc_marks || 'N/A'}</p>
+                            <p><strong>Diploma Marks:</strong> ${admission.diploma_marks || 'N/A'}</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('modalContent').innerHTML = content;
+            document.getElementById('detailModal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('detailModal').classList.add('hidden');
+        }
+
+        function refreshData() {
+            loadAdmissions();
+        }
+
+        // Load data on page load
+        document.addEventListener('DOMContentLoaded', loadAdmissions);
+
+        // Close modal when clicking outside
+        document.getElementById('detailModal').addEventListener('click', (e) => {
+            if (e.target.id === 'detailModal') {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>

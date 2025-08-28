@@ -1,0 +1,963 @@
+/* KONGUNADU College Admission Form - Exact Match Styling */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Times New Roman', serif;
+    font-size: 11px;
+    line-height: 1.2;
+    background-color: #f5f5f5;
+    color: #000;
+    padding: 10px;
+}
+
+.form-container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: white;
+    border: 2px solid #000;
+    padding: 0;
+}
+
+/* Header Section */
+.form-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 2px solid #000;
+    padding: 10px;
+}
+
+.college-logo-section {
+    display: flex;
+    align-items: flex-start;
+    flex: 1;
+}
+
+.logo-k {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, #ff6b35, #f7931e);
+    color: white;
+    font-size: 32px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    margin-right: 10px;
+    border: 2px solid #000;
+}
+
+.college-info {
+    flex: 1;
+}
+
+.college-info h1 {
+    font-size: 20px;
+    font-weight: bold;
+    color: #000;
+    margin-bottom: 2px;
+}
+
+.college-info p {
+    font-size: 11px;
+    margin-bottom: 1px;
+    color: #000;
+}
+
+.college-info .autonomous {
+    font-weight: bold;
+    margin-bottom: 3px;
+}
+
+.college-info .accreditation,
+.college-info .address {
+    font-size: 9px;
+    line-height: 1.3;
+}
+
+.certification {
+    text-align: center;
+    margin-left: 10px;
+}
+
+.tuv-logo {
+    width: 50px;
+    height: 30px;
+    background: #4CAF50;
+    color: white;
+    font-size: 8px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #000;
+    margin-bottom: 2px;
+}
+
+.certification p {
+    font-size: 8px;
+    text-align: center;
+}
+
+.admission-form-header {
+    width: 150px;
+    border: 2px solid #8B4513;
+    background: #8B4513;
+    color: white;
+    padding: 8px;
+}
+
+.admission-title {
+    background: #8B4513;
+    color: white;
+    text-align: center;
+    font-weight: bold;
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.admission-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.admission-field {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.admission-field label {
+    font-size: 9px;
+    color: white;
+}
+
+.admission-field input {
+    width: 80px;
+    padding: 2px;
+    font-size: 8px;
+    border: 1px solid #ccc;
+}
+
+/* Eligibility Section */
+.eligibility-section {
+    display: flex;
+    gap: 20px;
+    padding: 8px 10px;
+    background: #f0f0f0;
+    border-bottom: 1px solid #ccc;
+}
+
+.eligibility-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.eligibility-item label {
+    font-weight: bold;
+    font-size: 10px;
+}
+
+.eligibility-item input[type="radio"] {
+    margin: 0 3px;
+}
+
+/* Form Tables */
+.form-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 0;
+    font-size: 10px;
+}
+
+.form-table th,
+.form-table td {
+    border: 1px solid #000;
+    padding: 4px;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.form-table th {
+    background: #DDA0DD;
+    font-weight: bold;
+    text-align: center;
+    font-size: 10px;
+}
+
+.form-table input[type="text"],
+.form-table input[type="number"],
+.form-table input[type="date"],
+.form-table input[type="email"],
+.form-table select {
+    width: 100%;
+    border: none;
+    padding: 2px;
+    font-size: 10px;
+    background: transparent;
+}
+
+.form-table input[type="checkbox"],
+.form-table input[type="radio"] {
+    margin: 0 2px;
+    transform: scale(0.8);
+}
+
+.checkbox-cell {
+    text-align: center;
+}
+
+/* Course Section */
+.course-section {
+    margin: 0;
+}
+
+/* Seat Details */
+.seat-details {
+    margin: 0;
+}
+
+/* Personal Info */
+.personal-info {
+    margin: 0;
+}
+
+/* Community Section */
+.community-section {
+    margin: 0;
+}
+
+/* Student Type */
+.student-type {
+    margin: 0;
+}
+
+/* Address Section */
+.address-section {
+    padding: 10px;
+    border: 1px solid #000;
+    margin: 0;
+}
+
+.address-section h3 {
+    font-size: 11px;
+    font-weight: bold;
+    margin-bottom: 8px;
+    background: #DDA0DD;
+    padding: 4px;
+    margin: -10px -10px 8px -10px;
+}
+
+.address-grid {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 8px;
+    align-items: center;
+}
+
+.address-field {
+    flex: 1;
+}
+
+.address-field label {
+    font-weight: bold;
+    margin-right: 8px;
+}
+
+.address-field input {
+    width: 200px;
+    padding: 2px;
+    border: 1px solid #000;
+    font-size: 10px;
+}
+
+.contact-numbers {
+    flex: 1;
+}
+
+.contact-numbers label {
+    font-weight: bold;
+    margin-right: 8px;
+}
+
+.phone-inputs,
+.pin-inputs {
+    display: flex;
+    gap: 2px;
+}
+
+.phone-digit,
+.pin-digit {
+    width: 20px !important;
+    height: 20px;
+    text-align: center;
+    border: 1px solid #000;
+    font-size: 10px;
+    padding: 0;
+}
+
+.pin-code {
+    flex: 1;
+}
+
+.email-section {
+    margin-top: 8px;
+}
+
+.email-section label {
+    font-weight: bold;
+    margin-right: 8px;
+}
+
+.email-section input {
+    width: 300px;
+    padding: 3px;
+    border: 1px solid #000;
+    font-size: 10px;
+}
+
+/* Last Studied */
+.last-studied {
+    margin: 0;
+}
+
+/* Academic Section */
+.academic-section {
+    padding: 10px;
+    margin: 0;
+}
+
+.academic-section h3 {
+    font-size: 11px;
+    font-weight: bold;
+    margin-bottom: 8px;
+    background: #DDA0DD;
+    padding: 4px;
+    margin: -10px -10px 8px -10px;
+    text-align: center;
+}
+
+.academic-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 9px;
+}
+
+.academic-table th,
+.academic-table td {
+    border: 1px solid #000;
+    padding: 3px;
+    text-align: center;
+}
+
+.academic-table th {
+    background: #90EE90;
+    font-weight: bold;
+}
+
+.academic-table tbody tr:nth-child(odd) {
+    background: #90EE90;
+}
+
+.academic-table tbody tr:nth-child(even) {
+    background: #ffffff;
+}
+
+.academic-table input {
+    width: 60px;
+    padding: 2px;
+    border: none;
+    text-align: center;
+    font-size: 9px;
+    background: transparent;
+}
+
+.total-row {
+    background: #90EE90 !important;
+    font-weight: bold;
+}
+
+/* Fee Structure */
+.fee-structure-page {
+    padding: 10px;
+    page-break-before: always;
+}
+
+.fee-structure-page h3 {
+    font-size: 12px;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 10px;
+    background: #DDA0DD;
+    padding: 5px;
+    margin: -10px -10px 10px -10px;
+}
+
+.fee-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 10px;
+}
+
+.fee-table th,
+.fee-table td {
+    border: 1px solid #000;
+    padding: 5px;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.fee-table th {
+    background: #DDA0DD;
+    font-weight: bold;
+    text-align: center;
+}
+
+.fee-table input {
+    width: 100%;
+    border: none;
+    padding: 2px;
+    font-size: 10px;
+    background: transparent;
+}
+
+.total-row {
+    background: #90EE90 !important;
+}
+
+.scholarship-row {
+    background: #DDA0DD !important;
+}
+
+/* Signature Section */
+.signature-section {
+    padding: 15px;
+    margin-top: 20px;
+}
+
+.signature-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.signature-box {
+    text-align: center;
+    padding: 10px;
+    border: 1px solid #000;
+}
+
+.signature-box label {
+    display: block;
+    font-weight: bold;
+    font-size: 11px;
+    margin-bottom: 8px;
+}
+
+.signature-upload-area {
+    min-height: 80px;
+    border: 2px dashed #ccc;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.upload-btn {
+    background: #4CAF50;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    font-size: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 3px;
+}
+
+.upload-btn:hover {
+    background: #45a049;
+}
+
+.preview-img {
+    display: none;
+    max-width: 150px;
+    max-height: 60px;
+    border: 2px solid #000;
+    margin-top: 5px;
+}
+
+.signature-placeholder {
+    min-height: 80px;
+    border: 2px dashed #ccc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f9f9f9;
+}
+
+.signature-placeholder p {
+    color: #666;
+    font-size: 9px;
+    font-style: italic;
+}
+
+/* Submit Section */
+.submit-section {
+    text-align: center;
+    padding: 20px;
+    border-top: 2px solid #000;
+}
+
+.submit-btn {
+    background: linear-gradient(135deg, #4CAF50, #2E7D32);
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 5px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.submit-btn:hover {
+    background: linear-gradient(135deg, #45a049, #1B5E20);
+    transform: translateY(-1px);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .form-container {
+        margin: 5px;
+    }
+    
+    .form-header {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .college-logo-section {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .address-grid {
+        flex-direction: column;
+        gap: 8px;
+    }
+    
+    .signature-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+    
+    .phone-inputs,
+    .pin-inputs {
+        justify-content: center;
+    }
+}
+
+/* Print Styles */
+@media print {
+    body {
+        background: white;
+        font-size: 10px;
+    }
+    
+    .form-container {
+        border: 2px solid #000;
+        box-shadow: none;
+    }
+    
+    .submit-section {
+        display: none;
+    }
+    
+    .fee-structure-page {
+        page-break-before: always;
+    }
+}
+
+/* Header Section */
+.form-header {
+    text-align: center;
+    margin-bottom: 40px;
+    padding: 30px;
+    background: linear-gradient(135deg, #2c5530 0%, #4a7c59 100%);
+    color: white;
+    border-radius: 12px;
+    box-shadow: 0 8px 16px rgba(44, 85, 48, 0.3);
+}
+
+.form-header h1 {
+    font-size: 2.8rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.form-header p {
+    font-size: 1.2rem;
+    opacity: 0.95;
+    font-weight: 400;
+    margin-bottom: 5px;
+}
+
+/* Form Sections */
+.form-section {
+    background: linear-gradient(135deg, #f8fffe 0%, #f0f8f0 100%);
+    border: 2px solid #e8f5e8;
+    border-radius: 12px;
+    padding: 30px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    transition: all 0.3s ease;
+}
+
+.form-section:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+
+.form-section h3 {
+    color: #2c5530;
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 25px;
+    padding-bottom: 10px;
+    border-bottom: 3px solid #90EE90;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Form Rows and Groups */
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    margin-bottom: 20px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    color: #2c5530;
+    margin-bottom: 8px;
+    font-size: 1rem;
+}
+
+.form-group .required {
+    color: #dc3545;
+    font-weight: bold;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 14px 16px;
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    font-size: 15px;
+    transition: all 0.3s ease;
+    background: #fff;
+    font-family: inherit;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #2c5530;
+    box-shadow: 0 0 0 4px rgba(44, 85, 48, 0.15);
+    transform: translateY(-1px);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+/* Signature Upload Section */
+.signature-section {
+    background: linear-gradient(135deg, #fff5f0 0%, #f0f8ff 100%);
+    border: 2px solid #e8f0ff;
+}
+
+.signature-uploads {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.signature-upload {
+    text-align: center;
+    padding: 25px;
+    border: 2px dashed #2c5530;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #f8fff8 0%, #f0f8f0 100%);
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.signature-upload:hover {
+    border-color: #1e3a21;
+    background: linear-gradient(135deg, #f0fff0 0%, #e8f5e8 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(44, 85, 48, 0.15);
+}
+
+.signature-upload h4 {
+    color: #2c5530;
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.upload-btn {
+    background: linear-gradient(135deg, #2c5530 0%, #4a7c59 100%);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 8px rgba(44, 85, 48, 0.3);
+}
+
+.upload-btn:hover {
+    background: linear-gradient(135deg, #1e3a21 0%, #2c5530 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(44, 85, 48, 0.4);
+}
+
+.preview-img {
+    display: none;
+    max-width: 200px;
+    max-height: 100px;
+    margin-top: 15px;
+    border: 3px solid #2c5530;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* Fee Structure Section */
+.fee-section {
+    background: linear-gradient(135deg, #fff8f0 0%, #f0fff8 100%);
+    border: 2px solid #e8f5e8;
+}
+
+.fee-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.fee-total {
+    background: linear-gradient(135deg, #2c5530 0%, #4a7c59 100%);
+    color: white;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    margin-top: 20px;
+}
+
+.fee-total h4 {
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+}
+
+.fee-total .amount {
+    font-size: 2rem;
+    font-weight: 700;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+/* Submit Button */
+.submit-section {
+    text-align: center;
+    margin-top: 40px;
+    padding-top: 30px;
+    border-top: 2px solid #e8f5e8;
+}
+
+.submit-btn {
+    background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+    color: white;
+    border: none;
+    padding: 16px 40px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 16px rgba(40, 167, 69, 0.3);
+    min-width: 200px;
+}
+
+.submit-btn:hover {
+    background: linear-gradient(135deg, #218838 0%, #1e7e34 100%);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 20px rgba(40, 167, 69, 0.4);
+}
+
+.submit-btn:active {
+    transform: translateY(-1px);
+}
+
+.submit-btn:disabled {
+    background: #6c757d;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* Error Styles */
+.form-group input.error,
+.form-group select.error,
+.form-group textarea.error {
+    border-color: #dc3545;
+    background-color: #fff5f5;
+}
+
+.error-message {
+    color: #dc3545;
+    font-size: 0.875rem;
+    margin-top: 5px;
+    font-weight: 500;
+}
+
+/* Success/Alert Messages */
+.alert {
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-weight: 500;
+}
+
+.alert-success {
+    background: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.alert-error {
+    background: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .container {
+        margin: 10px;
+        padding: 20px;
+    }
+    
+    .form-header h1 {
+        font-size: 2rem;
+    }
+    
+    .form-header p {
+        font-size: 1rem;
+    }
+    
+    .form-section {
+        padding: 20px;
+    }
+    
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+    
+    .signature-uploads {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+    
+    .fee-row {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        margin: 5px;
+        padding: 15px;
+    }
+    
+    .form-header {
+        padding: 20px;
+    }
+    
+    .form-header h1 {
+        font-size: 1.8rem;
+    }
+    
+    .form-section {
+        padding: 15px;
+    }
+    
+    .signature-upload {
+        padding: 15px;
+    }
+    
+    .submit-btn {
+        width: 100%;
+        padding: 14px;
+    }
+}
+
+/* Loading Animation */
+.loading {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(255,255,255,.3);
+    border-radius: 50%;
+    border-top-color: #fff;
+    animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Hover Effects */
+.form-group:hover input,
+.form-group:hover select,
+.form-group:hover textarea {
+    border-color: #90EE90;
+}
+
+/* Selection Styles */
+::selection {
+    background: #90EE90;
+    color: #2c5530;
+}
+
+::-moz-selection {
+    background: #90EE90;
+    color: #2c5530;
+}

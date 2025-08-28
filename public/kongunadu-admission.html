@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admission Form - Kongunadu College of Engineering & Technology</title>
+    <link rel="stylesheet" href="kongunadu-style.css">
+</head>
+<body>
+    <div class="form-container">
+        <!-- Page 1: Main Admission Form -->
+        <div class="page" id="page1">
+            <header class="form-header">
+                <div class="college-info">
+                    <div class="logo-section">
+                        <div class="logo">K</div>
+                        <div class="college-details">
+                            <h1>KONGUNADU</h1>
+                            <h2>College of Engineering & Technology</h2>
+                            <p class="autonomous">[Autonomous]</p>
+                            <div class="accreditation">
+                                <p>Approved by AICTE-New Delhi, Affiliated to Anna University, Chennai. Accredited by NAAC & NBA</p>
+                                <p>Namakkal - Trichy Main Road, Thottiyam (Po), Thottiam Taluk, Trichy Dt. 621 215.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="certification">
+                        <div class="cert-logo">TUV NORD</div>
+                        <p>An ISO 9001:2015 Certified Institution</p>
+                    </div>
+                    <div class="admission-form-title">
+                        <div class="form-title-box">
+                            <h3>ADMISSION FORM</h3>
+                        </div>
+                        <div class="admission-number">
+                            <label>Admission No.</label>
+                            <input type="text" id="admissionNo" readonly>
+                        </div>
+                        <div class="date-section">
+                            <label>Date :</label>
+                            <input type="date" id="admissionDate" readonly>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <form id="admissionForm">
+                <!-- Government Eligibility Section -->
+                <div class="section eligibility-section">
+                    <table class="eligibility-table">
+                        <tr>
+                            <td class="label-cell">Govt 7.5% Eligible</td>
+                            <td><input type="radio" name="govt_eligible" value="Yes" id="govt_yes"><label for="govt_yes">Yes</label></td>
+                            <td><input type="radio" name="govt_eligible" value="No" id="govt_no"><label for="govt_no">No</label></td>
+                            <td rowspan="2" class="branch-section">
+                                <div class="branch-header">Branch Awarded</div>
+                                <input type="text" id="branchAwarded" placeholder="Branch Awarded">
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="label-cell">First Graduate</td>
+                            <td><input type="radio" name="first_graduate" value="Yes" id="fg_yes"><label for="fg_yes">Yes</label></td>
+                            <td><input type="radio" name="first_graduate" value="No" id="fg_no"><label for="fg_no">No</label></td>
+                        </tr>
+                    </table>
+                </div>
+
+                <!-- Degree and Branches Section -->
+                <div class="section degree-section">
+                    <table class="degree-table">
+                        <thead>
+                            <tr class="degree-header">
+                                <th rowspan="2">Degree</th>
+                                <th colspan="10">Branches Opted (Please Tick)</th>
+                                <th rowspan="2">Branch Awarded</th>
+                            </tr>
+                            <tr class="branches-header">
+                                <th>B.E/ B.Tech</th>
+                                <th>AGE</th>
+                                <th>AD</th>
+                                <th>BME</th>
+                                <th>Civil</th>
+                                <th>CSE</th>
+                                <th>ECE</th>
+                                <th>EEE</th>
+                                <th>IT</th>
+                                <th>Mech</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td rowspan="3" class="seat-type">
+                                    Seat Type<br>
+                                    <small>(Please Tick)</small>
+                                </td>
+                                <td>
+                                    <input type="checkbox" name="degree" value="BE_BTech" id="be_btech">
+                                    <label for="be_btech">BE/BTech</label>
+                                </td>
+                                <td><input type="checkbox" name="branch" value="AGE" id="age"></td>
+                                <td><input type="checkbox" name="branch" value="AD" id="ad"></td>
+                                <td><input type="checkbox" name="branch" value="BME" id="bme"></td>
+                                <td><input type="checkbox" name="branch" value="Civil" id="civil"></td>
+                                <td><input type="checkbox" name="branch" value="CSE" id="cse"></td>
+                                <td><input type="checkbox" name="branch" value="ECE" id="ece"></td>
+                                <td><input type="checkbox" name="branch" value="EEE" id="eee"></td>
+                                <td><input type="checkbox" name="branch" value="IT" id="it"></td>
+                                <td><input type="checkbox" name="branch" value="Mech" id="mech"></td>
+                                <td rowspan="3" class="branch-awarded-cell">
+                                    <input type="text" id="finalBranchAwarded" placeholder="Branch">
+                                </td>
+                            </tr>
+                            <tr class="quota-row">
+                                <td>Management Quota</td>
+                                <td>Government Quota</td>
+                                <td colspan="3" class="admission-type">Admission Type<br><small>(Please Tick)</small></td>
+                                <td><input type="radio" name="admission_type" value="I Year" id="first_year"><label for="first_year">I Year</label></td>
+                                <td><input type="radio" name="admission_type" value="Lateral Entry" id="lateral"><label for="lateral">Lateral Entry</label></td>
+                                <td colspan="3" class="gender-section">Gender<br><small>(Please Tick)</small></td>
+                            </tr>
+                            <tr class="quota-checkboxes">
+                                <td><input type="checkbox" name="quota" value="Management" id="mgmt_quota"></td>
+                                <td><input type="checkbox" name="quota" value="Government" id="govt_quota"></td>
+                                <td colspan="3"></td>
+                                <td></td>
+                                <td></td>
+                                <td><input type="radio" name="gender" value="Male" id="male"><label for="male">Male</label></td>
+                                <td><input type="radio" name="gender" value="Female" id="female"><label for="female">Female</label></td>
+                                <td></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Personal Information Section -->
+                <div class="section personal-info">
+                    <div class="form-row">
+                        <div class="form-group full-width">
+                            <label>Name</label>
+                            <input type="text" name="name" id="studentName" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Father's / Guardian's Name</label>
+                            <input type="text" name="father_name" id="fatherName" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Father's / Guardian's Occupation</label>
+                            <input type="text" name="father_occupation" id="fatherOccupation">
+                        </div>
+                        <div class="form-group">
+                            <label>Family Income (Per Year)</label>
+                            <input type="number" name="family_income" id="familyIncome">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Community and Student Type Section -->
+                <div class="section community-section">
+                    <table class="community-table">
+                        <tr>
+                            <td rowspan="2" class="label-cell">Community<br><small>(Please Tick)</small></td>
+                            <td><input type="radio" name="community" value="OC" id="oc"><label for="oc">OC</label></td>
+                            <td><input type="radio" name="community" value="BC" id="bc"><label for="bc">BC</label></td>
+                            <td><input type="radio" name="community" value="BCM" id="bcm"><label for="bcm">BCM</label></td>
+                            <td><input type="radio" name="community" value="MBC" id="mbc"><label for="mbc">MBC</label></td>
+                            <td><input type="radio" name="community" value="SC" id="sc"><label for="sc">SC</label></td>
+                            <td><input type="radio" name="community" value="SCA" id="sca"><label for="sca">SCA</label></td>
+                            <td><input type="radio" name="community" value="SCC" id="scc"><label for="scc">SCC</label></td>
+                            <td><input type="radio" name="community" value="ST" id="st"><label for="st">ST</label></td>
+                            <td rowspan="2" class="caste-cell">
+                                <label>Caste</label>
+                                <input type="text" name="caste" id="caste">
+                            </td>
+                        </tr>
+                        <tr class="student-type-row">
+                            <td class="label-cell">Student Type<br><small>(Please Tick)</small></td>
+                            <td><input type="radio" name="student_type" value="Boys Hostel" id="boys_hostel"><label for="boys_hostel">Boys Hostel</label></td>
+                            <td><input type="radio" name="student_type" value="Girls Hostel" id="girls_hostel"><label for="girls_hostel">Girls Hostel</label></td>
+                            <td><input type="radio" name="student_type" value="Day Scholar" id="day_scholar"><label for="day_scholar">Day Scholar</label></td>
+                            <td><input type="radio" name="student_type" value="Out Bus" id="out_bus"><label for="out_bus">Out Bus</label></td>
+                            <td><input type="radio" name="student_type" value="College Bus" id="college_bus"><label for="college_bus">College Bus</label></td>
+                            <td><input type="radio" name="student_type" value="Bus Stop" id="bus_stop"><label for="bus_stop">Bus Stop</label></td>
+                        </tr>
+                    </table>
+                </div>
+
+                <!-- Address Section -->
+                <div class="section address-section">
+                    <div class="address-header">Address for Communication</div>
+                    <div class="address-grid">
+                        <div class="address-left">
+                            <div class="address-box">
+                                <textarea name="address" id="address" rows="8" placeholder="Enter complete address"></textarea>
+                            </div>
+                            <div class="address-details">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>District</label>
+                                        <input type="text" name="district" id="district">
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>State</label>
+                                        <input type="text" name="state" id="state" value="Tamil Nadu">
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Pin Code</label>
+                                        <div class="pin-boxes">
+                                            <input type="text" maxlength="1" class="pin-digit">
+                                            <input type="text" maxlength="1" class="pin-digit">
+                                            <input type="text" maxlength="1" class="pin-digit">
+                                            <input type="text" maxlength="1" class="pin-digit">
+                                            <input type="text" maxlength="1" class="pin-digit">
+                                            <input type="text" maxlength="1" class="pin-digit">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="address-right">
+                            <div class="contact-info">
+                                <div class="form-group">
+                                    <label>Contact No. (F)</label>
+                                    <div class="phone-boxes">
+                                        <input type="text" maxlength="1" class="phone-digit">
+                                        <input type="text" maxlength="1" class="phone-digit">
+                                        <input type="text" maxlength="1" class="phone-digit">
+                                        <input type="text" maxlength="1" class="phone-digit">
+                                        <input type="text" maxlength="1" class="phone-digit">
+                                        <input type="text" maxlength="1" class="phone-digit">
+                                        <input type="text" maxlength="1" class="phone-digit">
+                                        <input type="text" maxlength="1" class="phone-digit">
+                                        <input type="text" maxlength="1" class="phone-digit">
+                                        <input type="text" maxlength="1" class="phone-digit">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Contact No. (M)</label>
+                                    <div class="phone-boxes">
+                                        <input type="text" maxlength="1" class="phone-digit">
+                                        <input type="text" maxlength="1" class="phone-digit">
+                                        <input type="text" maxlength="1" class="phone-digit">
+                                        <input type="text" maxlength="1" class="phone-digit">
+                                        <input type="text" maxlength="1" class="phone-digit">
+                                        <input type="text" maxlength="1" class="phone-digit">
+                                        <input type="text" maxlength="1" class="phone-digit">
+                                        <input type="text" maxlength="1" class="phone-digit">
+                                        <input type="text" maxlength="1" class="phone-digit">
+                                        <input type="text" maxlength="1" class="phone-digit">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Contact No. (St)</label>
+                                    <div class="phone-boxes">
+                                        <input type="text" maxlength="1" class="phone-digit">
+                                        <input type="text" maxlength="1" class="phone-digit">
+                                        <input type="text" maxlength="1" class="phone-digit">
+                                        <input type="text" maxlength="1" class="phone-digit">
+                                        <input type="text" maxlength="1" class="phone-digit">
+                                        <input type="text" maxlength="1" class="phone-digit">
+                                        <input type="text" maxlength="1" class="phone-digit">
+                                        <input type="text" maxlength="1" class="phone-digit">
+                                        <input type="text" maxlength="1" class="phone-digit">
+                                        <input type="text" maxlength="1" class="phone-digit">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Last Studied Section -->
+                <div class="section last-studied">
+                    <div class="section-header">Last Studied</div>
+                    <table class="last-studied-table">
+                        <thead>
+                            <tr>
+                                <th>Name & Place of the School / College</th>
+                                <th>Reg.No.</th>
+                                <th>HSC / CBSE / Diploma</th>
+                                <th>Date of Birth</th>
+                                <th>Medium of Study</th>
+                                <th>Year of Passing</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><input type="text" name="last_school" id="lastSchool"></td>
+                                <td><input type="text" name="reg_no" id="regNo"></td>
+                                <td><input type="text" name="qualification" id="qualification"></td>
+                                <td><input type="date" name="date_of_birth" id="dateOfBirth" required></td>
+                                <td><input type="text" name="medium" id="medium"></td>
+                                <td><input type="text" name="passing_year" id="passingYear"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Academic Details Section -->
+                <div class="section academic-details">
+                    <div class="section-header">Academic Details</div>
+                    <div class="academic-tables">
+                        <table class="academic-table">
+                            <thead>
+                                <tr>
+                                    <th rowspan="2">Subjects</th>
+                                    <th colspan="3">HSC</th>
+                                    <th rowspan="2">Max. Marks</th>
+                                    <th colspan="2">SSLC</th>
+                                </tr>
+                                <tr>
+                                    <th>Marks Obtained</th>
+                                    <th>Eligibility</th>
+                                    <th>Cut Off</th>
+                                    <th>Marks Obtained</th>
+                                    <th>%</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Tamil</td>
+                                    <td><input type="number" name="tamil_hsc" max="100"></td>
+                                    <td class="eligibility-cell">-</td>
+                                    <td class="cutoff-cell">-</td>
+                                    <td class="max-marks">500</td>
+                                    <td><input type="number" name="tamil_sslc" max="100"></td>
+                                    <td><input type="number" name="tamil_percent" max="100" step="0.01">%</td>
+                                </tr>
+                                <tr>
+                                    <td>English</td>
+                                    <td><input type="number" name="english_hsc" max="100"></td>
+                                    <td class="eligibility-cell">-</td>
+                                    <td class="cutoff-cell">-</td>
+                                    <td rowspan="4" class="diploma-section">
+                                        <div class="diploma-header">DIPLOMA</div>
+                                        <div class="diploma-row">
+                                            <div>Max. Marks</div>
+                                            <div><input type="number" name="diploma_max" placeholder="700 (I Sem to V Sem)"></div>
+                                        </div>
+                                        <div class="diploma-row">
+                                            <div>Marks Obtained</div>
+                                            <div><input type="number" name="diploma_obtained"></div>
+                                        </div>
+                                        <div class="diploma-row">
+                                            <div>%</div>
+                                            <div><input type="number" name="diploma_percent" max="100" step="0.01">%</div>
+                                        </div>
+                                    </td>
+                                    <td><input type="number" name="english_sslc" max="100"></td>
+                                    <td><input type="number" name="english_percent" max="100" step="0.01">%</td>
+                                </tr>
+                                <tr>
+                                    <td>Physics</td>
+                                    <td><input type="number" name="physics_hsc" max="100"></td>
+                                    <td rowspan="3" class="eligibility-bracket">}</td>
+                                    <td rowspan="3" class="cutoff-bracket">}</td>
+                                    <td><input type="number" name="physics_sslc" max="100"></td>
+                                    <td><input type="number" name="physics_percent" max="100" step="0.01">%</td>
+                                </tr>
+                                <tr>
+                                    <td>Chemistry</td>
+                                    <td><input type="number" name="chemistry_hsc" max="100"></td>
+                                    <td><input type="number" name="chemistry_sslc" max="100"></td>
+                                    <td><input type="number" name="chemistry_percent" max="100" step="0.01">%</td>
+                                </tr>
+                                <tr>
+                                    <td>Maths</td>
+                                    <td><input type="number" name="maths_hsc" max="100"></td>
+                                    <td><input type="number" name="maths_sslc" max="100"></td>
+                                    <td><input type="number" name="maths_percent" max="100" step="0.01">%</td>
+                                </tr>
+                                <tr>
+                                    <td>Computer Science / Biology</td>
+                                    <td><input type="number" name="cs_bio_hsc" max="100"></td>
+                                    <td class="eligibility-cell">-</td>
+                                    <td class="cutoff-cell">-</td>
+                                    <td class="max-marks">
+                                        Max. Marks<br>
+                                        700 (I Sem to V Sem)<br>
+                                        700 (VI Sem)
+                                    </td>
+                                    <td><input type="number" name="cs_bio_sslc" max="100"></td>
+                                    <td><input type="number" name="cs_bio_percent" max="100" step="0.01">%</td>
+                                </tr>
+                                <tr>
+                                    <td>Total</td>
+                                    <td><input type="number" name="total_hsc" max="600"></td>
+                                    <td class="eligibility-cell">-</td>
+                                    <td class="cutoff-cell">-</td>
+                                    <td class="total-marks">
+                                        Total<br>
+                                        <input type="number" name="diploma_total" max="1400">
+                                    </td>
+                                    <td><input type="number" name="total_sslc" max="600"></td>
+                                    <td><input type="number" name="total_percent" max="100" step="0.01">%</td>
+                                </tr>
+                                <tr>
+                                    <td>%</td>
+                                    <td><input type="number" name="percent_hsc" max="100" step="0.01">%</td>
+                                    <td class="eligibility-cell">-</td>
+                                    <td class="cutoff-cell">-</td>
+                                    <td class="diploma-percent">
+                                        %<br>
+                                        <input type="number" name="diploma_final_percent" max="100" step="0.01">%
+                                    </td>
+                                    <td colspan="2"></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Signature Section -->
+                <div class="section signature-section">
+                    <div class="section-header">Digital Signatures</div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="studentSignatureFile">Student Signature <span class="file-info">(PNG/JPG, Max 1MB)</span></label>
+                            <input type="file" id="studentSignatureFile" name="studentSignature" accept=".png,.jpg,.jpeg" class="file-input">
+                            <div class="signature-preview" id="studentSignaturePreview"></div>
+                            <div class="signature-box traditional">
+                                <small>Or sign here traditionally</small>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="parentSignatureFile">Parent/Guardian Signature <span class="file-info">(PNG/JPG, Max 1MB)</span></label>
+                            <input type="file" id="parentSignatureFile" name="parentSignature" accept=".png,.jpg,.jpeg" class="file-input">
+                            <div class="signature-preview" id="parentSignaturePreview"></div>
+                            <div class="signature-box traditional">
+                                <small>Or sign here traditionally</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Office Use Section -->
+                <div class="section office-use">
+                    <div class="office-header">For Office Use Only</div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>How did you get to know about this college?</label>
+                            <textarea name="college_info" rows="3"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Reference Name</label>
+                            <input type="text" name="reference_name">
+                            <label>Contact No.</label>
+                            <div class="phone-boxes">
+                                <input type="text" maxlength="1" class="phone-digit">
+                                <input type="text" maxlength="1" class="phone-digit">
+                                <input type="text" maxlength="1" class="phone-digit">
+                                <input type="text" maxlength="1" class="phone-digit">
+                                <input type="text" maxlength="1" class="phone-digit">
+                                <input type="text" maxlength="1" class="phone-digit">
+                                <input type="text" maxlength="1" class="phone-digit">
+                                <input type="text" maxlength="1" class="phone-digit">
+                                <input type="text" maxlength="1" class="phone-digit">
+                                <input type="text" maxlength="1" class="phone-digit">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="admission-officer">
+                        <label>Admission Officer Signature</label>
+                        <div class="signature-box"></div>
+                    </div>
+                </div>
+
+                <div class="form-navigation">
+                    <button type="button" onclick="showPage2()" class="next-btn">Next Page →</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Page 2: Fee Structure -->
+        <div class="page" id="page2" style="display: none;">
+            <header class="page2-header">
+                <h2>Fee Structure</h2>
+            </header>
+
+            <div class="fee-section">
+                <!-- Fee Structure Table -->
+                <table class="fee-table">
+                    <thead>
+                        <tr class="fee-header">
+                            <th>Particulars (Per Year)</th>
+                            <th>Management Quota Fees</th>
+                            <th>Government Quota Fees</th>
+                            <th>Remarks</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Tuition Fee</td>
+                            <td><input type="number" name="tuition_mgmt" step="0.01"></td>
+                            <td><input type="number" name="tuition_govt" step="0.01"></td>
+                            <td><input type="text" name="tuition_remarks"></td>
+                        </tr>
+                        <tr>
+                            <td>Development Fee</td>
+                            <td><input type="number" name="development_mgmt" step="0.01"></td>
+                            <td><input type="number" name="development_govt" step="0.01"></td>
+                            <td><input type="text" name="development_remarks"></td>
+                        </tr>
+                        <tr>
+                            <td>Admission Fee (One Time)</td>
+                            <td><input type="number" name="admission_mgmt" step="0.01"></td>
+                            <td><input type="number" name="admission_govt" step="0.01"></td>
+                            <td><input type="text" name="admission_remarks"></td>
+                        </tr>
+                        <tr>
+                            <td>Caution Deposit (One Time)</td>
+                            <td><input type="number" name="caution_mgmt" step="0.01"></td>
+                            <td><input type="number" name="caution_govt" step="0.01"></td>
+                            <td><input type="text" name="caution_remarks"></td>
+                        </tr>
+                        <tr>
+                            <td class="optional-fees">Optional Fees<br>
+                                <small>Text Books, Note Books, Lab Manual, Lab Coat,<br>
+                                Calculator, Mini Drafter, Internal Assessment,<br>
+                                Question and Answer Sheets, Students Bag,<br>
+                                Insurance, Wi-Fi, ID Card, Etc.</small>
+                            </td>
+                            <td><input type="number" name="optional_mgmt" step="0.01"></td>
+                            <td><input type="number" name="optional_govt" step="0.01"></td>
+                            <td><input type="text" name="optional_remarks"></td>
+                        </tr>
+                        <tr class="total-row">
+                            <td><strong>Total</strong></td>
+                            <td><input type="number" name="total_mgmt" step="0.01" readonly></td>
+                            <td><input type="number" name="total_govt" step="0.01" readonly></td>
+                            <td></td>
+                        </tr>
+                        <tr class="less-section">
+                            <td><strong>(Less -)</strong></td>
+                            <td colspan="3"></td>
+                        </tr>
+                        <tr>
+                            <td>SC / ST Scholarship (Annual Income below Rs.2,50,000)</td>
+                            <td><input type="number" name="sc_st_scholarship_mgmt" step="0.01"></td>
+                            <td><input type="number" name="sc_st_scholarship_govt" step="0.01"></td>
+                            <td><input type="text" name="sc_st_remarks"></td>
+                        </tr>
+                        <tr>
+                            <td>FG - First Graduate Scholarship (50% of Tuition Fee)</td>
+                            <td><input type="number" name="fg_scholarship_mgmt" step="0.01"></td>
+                            <td><input type="number" name="fg_scholarship_govt" step="0.01"></td>
+                            <td><input type="text" name="fg_remarks"></td>
+                        </tr>
+                        <tr class="college-fees-row">
+                            <td><strong>Total College Fees</strong></td>
+                            <td><input type="number" name="college_fees_mgmt" step="0.01" readonly></td>
+                            <td><input type="number" name="college_fees_govt" step="0.01" readonly></td>
+                            <td></td>
+                        </tr>
+                        <tr class="plus-section">
+                            <td><strong>(Plus+)</strong></td>
+                            <td colspan="3"></td>
+                        </tr>
+                        <tr>
+                            <td>Bus Fee (Per Year)</td>
+                            <td><input type="number" name="bus_fee_mgmt" step="0.01"></td>
+                            <td><input type="number" name="bus_fee_govt" step="0.01"></td>
+                            <td><input type="text" name="bus_remarks"></td>
+                        </tr>
+                        <tr class="plus-section">
+                            <td><strong>(Plus+)</strong></td>
+                            <td colspan="3"></td>
+                        </tr>
+                        <tr>
+                            <td>Boys / Girls Hostel Fee (Per Year)</td>
+                            <td><input type="number" name="hostel_fee_mgmt" step="0.01"></td>
+                            <td><input type="number" name="hostel_fee_govt" step="0.01"></td>
+                            <td><input type="text" name="hostel_remarks"></td>
+                        </tr>
+                        <tr>
+                            <td>Mess Bill</td>
+                            <td><input type="number" name="mess_bill_mgmt" step="0.01"></td>
+                            <td><input type="number" name="mess_bill_govt" step="0.01"></td>
+                            <td><input type="text" name="mess_remarks"></td>
+                        </tr>
+                        <tr>
+                            <td>Room Rent - Normal / Attached / AC Room</td>
+                            <td><input type="number" name="room_rent_mgmt" step="0.01"></td>
+                            <td><input type="number" name="room_rent_govt" step="0.01"></td>
+                            <td><input type="text" name="room_rent_remarks"></td>
+                        </tr>
+                        <tr>
+                            <td>Laundry Charges</td>
+                            <td><input type="number" name="laundry_mgmt" step="0.01"></td>
+                            <td><input type="number" name="laundry_govt" step="0.01"></td>
+                            <td><input type="text" name="laundry_remarks"></td>
+                        </tr>
+                        <tr class="hostel-total-row">
+                            <td><strong>Total Hostel Fees</strong></td>
+                            <td><input type="number" name="hostel_total_mgmt" step="0.01" readonly></td>
+                            <td><input type="number" name="hostel_total_govt" step="0.01" readonly></td>
+                            <td></td>
+                        </tr>
+                        <tr class="overall-fees-row">
+                            <td><strong>Overall Fees</strong></td>
+                            <td><input type="number" name="overall_fees_mgmt" step="0.01" readonly></td>
+                            <td><input type="number" name="overall_fees_govt" step="0.01" readonly></td>
+                            <td></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- Waived Fee Details -->
+                <div class="waived-fees">
+                    <h3>Waived Fee Details</h3>
+                    <textarea name="waived_details" rows="4" placeholder="Enter waived fee details"></textarea>
+                </div>
+
+                <!-- Remarks -->
+                <div class="remarks-section">
+                    <h3>Remarks</h3>
+                    <textarea name="remarks" rows="6" placeholder="Enter any additional remarks"></textarea>
+                </div>
+
+                <!-- Fee Payment Details -->
+                <div class="payment-details">
+                    <table class="payment-table">
+                        <thead>
+                            <tr>
+                                <th>Fees Paid Details</th>
+                                <th>Date</th>
+                                <th>Receipt No.</th>
+                                <th>Rs.</th>
+                                <th class="cashier-sig">Cashier Signature</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><input type="text" name="payment_detail_1"></td>
+                                <td><input type="date" name="payment_date_1"></td>
+                                <td><input type="text" name="receipt_no_1"></td>
+                                <td><input type="number" name="amount_1" step="0.01"></td>
+                                <td rowspan="4" class="signature-cell">
+                                    <div class="cashier-signature-box"></div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><input type="text" name="payment_detail_2"></td>
+                                <td><input type="date" name="payment_date_2"></td>
+                                <td><input type="text" name="receipt_no_2"></td>
+                                <td><input type="number" name="amount_2" step="0.01"></td>
+                            </tr>
+                            <tr>
+                                <td><input type="text" name="payment_detail_3"></td>
+                                <td><input type="date" name="payment_date_3"></td>
+                                <td><input type="text" name="receipt_no_3"></td>
+                                <td><input type="number" name="amount_3" step="0.01"></td>
+                            </tr>
+                            <tr>
+                                <td><input type="text" name="payment_detail_4"></td>
+                                <td><input type="date" name="payment_date_4"></td>
+                                <td><input type="text" name="receipt_no_4"></td>
+                                <td><input type="number" name="amount_4" step="0.01"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="form-navigation">
+                <button type="button" onclick="showPage1()" class="prev-btn">← Previous Page</button>
+                <button type="submit" class="submit-btn">Submit Application</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="kongunadu-script.js"></script>
+</body>
+</html>
